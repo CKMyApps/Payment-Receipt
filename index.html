@@ -49,4 +49,12 @@ el('printBtn').addEventListener('click',()=>{
  if(!el('confirmed').checked){error.textContent='First verify the payment in PayPal and check the confirmation box.';return}
  render();window.print();
 });
-</script></body></html>
+</script><script>
+/* CK My Apps: app-local PWA. Registration never changes saves or online services. */
+if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope: './', updateViaCache: 'none'}).catch(() => {});
+  }, {once: true});
+}
+</script>
+</body></html>
